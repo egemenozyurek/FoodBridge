@@ -4,18 +4,26 @@
  */
 package foodDistribution;
 
+import foodbridge.MainMenuGUI;
+import java.util.ArrayList;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author romas
  */
-public class foodDistributionGUI extends javax.swing.JFrame {
+public class foodDistributionGUI extends javax.swing.JFrame{
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(foodDistributionGUI.class.getName());
-
+    private DistributionManager manager;
     /**
      * Creates new form foodDistriutionGUI
      */
-    public foodDistributionGUI() {
+    public foodDistributionGUI(){
+        this(new DistributionManager());
+    }
+    public foodDistributionGUI(DistributionManager manager){
+        this.manager = manager;
         initComponents();
     }
 
@@ -28,15 +36,45 @@ public class foodDistributionGUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jButton5 = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
+        jPanel3 = new javax.swing.JPanel();
+        jLabel3 = new javax.swing.JLabel();
+        typeMenu = new javax.swing.JComboBox<>();
+        jLabel2 = new javax.swing.JLabel();
+        idText = new javax.swing.JTextField();
+        jLabel4 = new javax.swing.JLabel();
+        nameText = new javax.swing.JTextField();
+        jLabel5 = new javax.swing.JLabel();
+        areaText = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
+        phoneText = new javax.swing.JTextField();
+        jLabel7 = new javax.swing.JLabel();
+        dietMenu = new javax.swing.JComboBox<>();
+        sizeLabel = new javax.swing.JLabel();
+        sizeText = new javax.swing.JTextField();
+        jLabel9 = new javax.swing.JLabel();
+        addBtn = new javax.swing.JButton();
+        delBtn = new javax.swing.JButton();
+        displayBtn = new javax.swing.JButton();
+        createPrclBtn = new javax.swing.JButton();
+        filterBtn = new javax.swing.JButton();
+        backBtn = new javax.swing.JButton();
+        searchName = new javax.swing.JTextField();
+        jLabel10 = new javax.swing.JLabel();
+        searchBtn = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        outputArea = new javax.swing.JTextArea();
+
+        jButton5.setText("jButton1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel2.setBackground(new java.awt.Color(255, 0, 51));
+        jPanel2.setBackground(new java.awt.Color(183, 28, 28));
 
-        jLabel1.setBackground(new java.awt.Color(255, 0, 51));
+        jLabel1.setBackground(new java.awt.Color(183, 28, 28));
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Distribution & Benificiares");
@@ -48,48 +86,379 @@ public class foodDistributionGUI extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 327, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(270, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(16, Short.MAX_VALUE))
+                .addContainerGap(22, Short.MAX_VALUE))
         );
+
+        jPanel3.setToolTipText("");
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel3.setText("Type");
+
+        typeMenu.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Family", "Individual", "Shelter" }));
+        typeMenu.addActionListener(this::typeMenuActionPerformed);
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel2.setText("ID");
+
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel4.setText("Name");
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel5.setText("Area");
+
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel6.setText("Phone");
+
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel7.setText("Diet");
+
+        dietMenu.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "None", "Halal", "Vegeterian", "Gluten-Free" }));
+
+        sizeLabel.setText("Household size *");
+
+        jLabel9.setForeground(new java.awt.Color(102, 102, 102));
+        jLabel9.setText("* label changes with Type: Household size / Age / Capacity");
+
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel3)
+                            .addComponent(jLabel2)
+                            .addComponent(jLabel4)
+                            .addComponent(jLabel5)
+                            .addComponent(jLabel6)
+                            .addComponent(jLabel7))
+                        .addGap(66, 66, 66)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(phoneText, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(areaText, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(nameText, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(idText, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(typeMenu, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(dietMenu, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addContainerGap())
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addComponent(sizeLabel)
+                                .addGap(18, 18, 18)
+                                .addComponent(sizeText))
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addComponent(jLabel9)
+                                .addGap(0, 3, Short.MAX_VALUE)))
+                        .addGap(6, 6, 6))))
+        );
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel3)
+                    .addComponent(typeMenu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(idText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4)
+                    .addComponent(nameText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel5)
+                    .addComponent(areaText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6)
+                    .addComponent(phoneText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel7)
+                    .addComponent(dietMenu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(sizeLabel)
+                    .addComponent(sizeText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(jLabel9)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        addBtn.setBackground(new java.awt.Color(183, 28, 28));
+        addBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        addBtn.setForeground(new java.awt.Color(255, 255, 255));
+        addBtn.setText("Add");
+        addBtn.addActionListener(this::addBtnActionPerformed);
+
+        delBtn.setText("Delete by ID");
+        delBtn.addActionListener(this::delBtnActionPerformed);
+
+        displayBtn.setText("Display all");
+        displayBtn.addActionListener(this::displayBtnActionPerformed);
+
+        createPrclBtn.setBackground(new java.awt.Color(102, 0, 255));
+        createPrclBtn.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        createPrclBtn.setForeground(new java.awt.Color(255, 255, 255));
+        createPrclBtn.setText("Create parcel");
+        createPrclBtn.addActionListener(this::createPrclBtnActionPerformed);
+
+        filterBtn.setText("Filter by diet");
+        filterBtn.addActionListener(this::filterBtnActionPerformed);
+
+        backBtn.setText("Back to menu");
+        backBtn.addActionListener(this::backBtnActionPerformed);
+
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel10.setText("Search by name");
+
+        searchBtn.setText("Search");
+        searchBtn.addActionListener(this::searchBtnActionPerformed);
+
+        outputArea.setColumns(20);
+        outputArea.setRows(5);
+        outputArea.setText("Search output\n");
+        jScrollPane1.setViewportView(outputArea);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(addBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(displayBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(delBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(createPrclBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(filterBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(backBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 18, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 486, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(65, 65, 65))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(searchName, javax.swing.GroupLayout.PREFERRED_SIZE, 345, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(searchBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 284, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(69, 69, 69)
+                        .addComponent(jLabel10)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(searchName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(searchBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 374, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(addBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(displayBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(createPrclBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(delBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(backBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(filterBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(68, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(115, 115, 115))
+            .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 194, Short.MAX_VALUE))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+        // TODO add your handling code here:
+        manager.saveToFile();
+        new MainMenuGUI().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_backBtnActionPerformed
+
+    private void typeMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_typeMenuActionPerformed
+        // TODO add your handling code here:
+        String type = (String) typeMenu.getSelectedItem();
+        if (type.equals("Family")){
+            sizeLabel.setText("Household size:");
+        } else if (type.equals("Individual")){
+            sizeLabel.setText("Age:");
+        } else{
+            sizeLabel.setText("Capacity:");
+        }
+
+    }//GEN-LAST:event_typeMenuActionPerformed
+
+    private void addBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addBtnActionPerformed
+        // TODO add your handling code here:
+        String id = idText.getText().trim();
+        String name = nameText.getText().trim();
+        String area = areaText.getText().trim();
+        String phone = phoneText.getText().trim();
+        String diet = (String) dietMenu.getSelectedItem();
+
+        if (id.isEmpty() || name.isEmpty()){
+            outputArea.setText("ID and Name are required.");
+            return;
+        }
+        if (manager.findById(id) != null){
+            outputArea.setText("A beneficiary with ID " + id + " already exists.");
+            return;
+        }
+
+        int size;
+        try{
+            size = Integer.parseInt(sizeText.getText().trim());
+            if (size < 0){
+                throw new NumberFormatException();
+            }
+        } catch (NumberFormatException ex){
+            outputArea.setText("Please enter a valid positive number in the \"" + sizeLabel.getText() + "\" field.");
+            return;
+        }
+
+        Beneficiary b;
+        String type = (String) typeMenu.getSelectedItem();
+        if (type.equals("Family")){
+            b = new Family(id, name, area, phone, diet, size);
+        } else if (type.equals("Individual")){
+            b = new Individual(id, name, area, phone, diet, size);
+        } else{
+            b = new Shelter(id, name, area, phone, diet, size);
+        }
+
+        manager.addBeneficiary(b);
+        manager.saveToFile();
+        outputArea.setText("Added:\n" + b.displayDetails());
+        clearTexts();        
+        
+    }//GEN-LAST:event_addBtnActionPerformed
+
+    private void displayBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_displayBtnActionPerformed
+        // TODO add your handling code here:
+        outputArea.setText(manager.displayAllBeneficiaries());
+    }//GEN-LAST:event_displayBtnActionPerformed
+
+    private void searchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBtnActionPerformed
+        // TODO add your handling code here:
+                String name = searchName.getText().trim();
+        if (name.isEmpty()){
+            outputArea.setText("Enter a name to search.");
+            return;
+        }
+        Beneficiary b = manager.searchBeneficiary(name);
+        if (b == null){
+            outputArea.setText("No beneficiary named \"" + name + "\" found.");
+        } else {
+            outputArea.setText(b.displayDetails());
+        }
+    }//GEN-LAST:event_searchBtnActionPerformed
+
+    private void delBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_delBtnActionPerformed
+        // TODO add your handling code here:
+        String id = idText.getText().trim();
+        if (id.isEmpty()){
+            outputArea.setText("Enter the Beneficiary ID to delete.");
+            return;
+        }
+        if (manager.deleteBeneficiary(id)){
+            manager.saveToFile();
+            outputArea.setText("Beneficiary " + id + " deleted.");
+            clearTexts();
+        } else {
+            outputArea.setText("No beneficiary with ID " + id + ".");
+        }
+    }//GEN-LAST:event_delBtnActionPerformed
+
+    private void createPrclBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createPrclBtnActionPerformed
+        // TODO add your handling code here:
+        String id = idText.getText().trim();
+        if (id.isEmpty()){
+            outputArea.setText("Enter the Beneficiary ID to create a parcel for.");
+            return;
+        }
+        String date = JOptionPane.showInputDialog(this, "Delivery date (e.g. 2026-12-01):");
+        if (date == null || date.trim().isEmpty()){
+            return;
+        }
+        FoodParcel p = manager.createParcel(id, date.trim());
+        if (p == null) {
+            outputArea.setText("No beneficiary with ID " + id + ".");
+        } else {
+            outputArea.setText("Parcel created:\n" + p.displayDetails());
+        }
+    }//GEN-LAST:event_createPrclBtnActionPerformed
+
+    private void filterBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_filterBtnActionPerformed
+        // TODO add your handling code here:
+        String diet = (String) dietMenu.getSelectedItem();
+        ArrayList<Beneficiary> list = manager.filterByDiet(diet);
+        if (list.isEmpty()){
+            outputArea.setText("No beneficiaries with diet: " + diet);
+            return;
+        }
+        StringBuilder sb = new StringBuilder("Diet: " + diet + "\n");
+        for (Beneficiary b : list){
+            sb.append(b.displayDetails()).append("\n");
+        }
+        outputArea.setText(sb.toString());
+    }//GEN-LAST:event_filterBtnActionPerformed
+    private void clearTexts(){
+        idText.setText("");
+        nameText.setText("");
+        areaText.setText("");
+        phoneText.setText("");
+        sizeText.setText("");
+        searchName.setText("");
+        typeMenu.setSelectedIndex(0);
+        dietMenu.setSelectedIndex(0);
+    }
     /**
      * @param args the command line arguments
      */
@@ -116,8 +485,36 @@ public class foodDistributionGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton addBtn;
+    private javax.swing.JTextField areaText;
+    private javax.swing.JButton backBtn;
+    private javax.swing.JButton createPrclBtn;
+    private javax.swing.JButton delBtn;
+    private javax.swing.JComboBox<String> dietMenu;
+    private javax.swing.JButton displayBtn;
+    private javax.swing.JButton filterBtn;
+    private javax.swing.JTextField idText;
+    private javax.swing.JButton jButton5;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTextField nameText;
+    private javax.swing.JTextArea outputArea;
+    private javax.swing.JTextField phoneText;
+    private javax.swing.JButton searchBtn;
+    private javax.swing.JTextField searchName;
+    private javax.swing.JLabel sizeLabel;
+    private javax.swing.JTextField sizeText;
+    private javax.swing.JComboBox<String> typeMenu;
     // End of variables declaration//GEN-END:variables
 }
