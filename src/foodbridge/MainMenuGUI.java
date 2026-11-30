@@ -5,7 +5,7 @@
 package foodbridge;
 
 import foodDistribution.foodDistributionGUI;
-import foodinventory.FoodBankGUI;
+import foodbank.FoodBankGUI;
 import foodrescue.FoodRescueGUI;
 
 
