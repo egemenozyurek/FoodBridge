@@ -72,11 +72,9 @@ public class InventoryManager implements FileStorable{
     }
     
     public boolean stockIdExists(String stockId){
-        Iterator<StorageUnit> unitIt = storageUnits.iterator();
-        while(unitIt.hasNext()) {
-            Iterator<StockItem> itemIt = unitIt.next().getStockItems().iterator();
-            while(itemIt.hasNext()) {
-                if (itemIt.next().getStockId().equalsIgnoreCase(stockId)) {
+        for (StorageUnit unit : storageUnits) {
+            for (StockItem item : unit.getStockItems()) {
+                if (item.getStockId().equalsIgnoreCase(stockId.trim())) {
                     return true;
                 }
             }
@@ -94,16 +92,15 @@ public class InventoryManager implements FileStorable{
             if (unit.getStockItems().isEmpty()) {
                 sb.append("  (empty)\n");
             }
-            Iterator<StockItem> itemIt = unit.getStockItems().iterator();
-            while (itemIt.hasNext()){
-                StockItem item = itemIt.next();
+            for (StockItem item : unit.getStockItems()) {
                 sb.append("  ").append(item.displayDetails());
                 if (item.isExpired()) {
-                    sb.append("   <-- Expired");
+                    sb.append("  <-- Expired");
                 }
+                sb.append("\n");
+                total++;
             }
             sb.append("\n");
-            total++;
         }
         sb.append(total).append("  item(s) in stock");
         return sb.toString();
@@ -112,9 +109,8 @@ public class InventoryManager implements FileStorable{
     public StockItem searchStock(String name){
         String target = name.trim().toLowerCase();
         
-        Iterator<StorageUnit> unitIt = storageUnits.iterator();
-        while(unitIt.hasNext()) {
-            for (StockItem item : unitIt.next().getStockItems()) {
+        for (StorageUnit unit : storageUnits) {
+            for (StockItem item : unit.getStockItems()) {
                 if (item.getName().toLowerCase().contains(target)) {
                     return item;
                 }
@@ -158,7 +154,18 @@ public class InventoryManager implements FileStorable{
         return lowStockThreshold;
     }
     
-    
+    public ArrayList<StockItem> getLowStockItems() {
+        ArrayList<StockItem> low = new ArrayList<>();
+        
+        for (StorageUnit unit : storageUnits) {
+            for(StockItem item : unit.getStockItems()){
+                if (item.isLowStock(lowStockThreshold)) {
+                    low.add(item);
+                }
+            }
+        }
+        return low;
+    }
 
     @Override
     public void saveToFile() {
