@@ -4,8 +4,12 @@
  */
 package foodrescue;
 
+import foodbank.exceptions.FoodBankException;
+import foodbank.manager.InventoryManager;
+import foodbank.models.StockItem;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Iterator;
 import javax.swing.JOptionPane;
 
 /**
@@ -436,7 +440,35 @@ public class FoodRescueGUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void finishBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_finishBTNActionPerformed
+        if (manager.getFoodItems().isEmpty()) {
+            dispose();
+            return;
+        }
+
+        InventoryManager bank = InventoryManager.getInstance();
+        StringBuilder report = new StringBuilder();
+        int sent = 0;
+
+        Iterator<FoodItem> it = manager.getFoodItems().iterator();
+        while (it.hasNext()) {
+            FoodItem f = it.next();
+            try {
+                StockItem item = bank.addRescueFood(f);
+                report.append("OK     ").append(f.getName())
+                        .append(" -> ").append(item.getStockId())
+                        .append(" (").append(item.getStorageType()).append(")\n");
+                it.remove();
+                sent++;
+            } catch (FoodBankException e) {
+                report.append("FAILED ").append(f.getName())
+                        .append(": ").append(e.getMessage()).append("\n");
+            }
+        }
+        
+        bank.saveToFile();
         save();
+        
+        JOptionPane.showMessageDialog(this, sent + " item(s) sent to the Food Bank.\n\n" + report);
         dispose();
     }//GEN-LAST:event_finishBTNActionPerformed
 

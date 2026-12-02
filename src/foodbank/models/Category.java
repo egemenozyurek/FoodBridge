@@ -10,6 +10,7 @@ public enum Category {
     VEGETABLES("Vegetables", "Chilled", "Frozen", "Ambient"),
     BAKERY("Bakery", "Ambient", "Frozen"),
     TINNED("Tinned", "Ambient"),
+    PREPARED_MEAL("Prepared meal", "Chilled", "Frozen"),
     DRY_GOODS("Dry goods", "Ambient");
     
     private final String label;

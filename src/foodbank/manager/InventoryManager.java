@@ -5,12 +5,14 @@
 package foodbank.manager;
 
 import foodbank.exceptions.DuplicateStockIdException;
+import foodbank.exceptions.FoodBankException;
 import foodbank.exceptions.NoStorageSpaceException;
 import foodbank.exceptions.StockNotFoundException;
 import foodbank.models.StockItem;
 import foodbank.models.StorageUnit;
 import foodbank.models.StorageUnitFactory;
 import foodbridge.FileStorable;
+import foodrescue.FoodItem;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -50,6 +52,30 @@ public class InventoryManager implements FileStorable{
         }
         
         return instance;
+    }
+    
+    private String nextRescueId() {
+        int n = 1;
+        while(stockIdExists("R" + n)){
+            n++;
+        }
+        return "R" + n;
+    }
+    
+    public StockItem addRescueFood(FoodItem f) throws FoodBankException {
+        String id = nextRescueId();
+        NoStorageSpaceException lastError = null;
+        
+        for (String type : RescueToStockAdapter.categoryOf(f).getAllowedStorageTypes()) {
+            try{
+                StockItem item = RescueToStockAdapter.toStockItem(f, id, type);
+                addStock(item);
+                return item;
+            } catch (NoStorageSpaceException e) {
+                lastError = e;
+            }
+        }
+        throw lastError;
     }
     
     public final void addStorageUnit(StorageUnit unit){
