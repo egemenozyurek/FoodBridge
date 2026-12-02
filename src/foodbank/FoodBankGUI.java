@@ -4,6 +4,14 @@
  */
 package foodbank;
 
+import foodbank.exceptions.FoodBankException;
+import foodbank.exceptions.StockNotFoundException;
+import foodbank.manager.InventoryManager;
+import foodbank.models.Category;
+import foodbank.models.StockItem;
+import java.util.ArrayList;
+import java.util.Iterator;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
 
 /**
@@ -13,13 +21,57 @@ import javax.swing.JOptionPane;
 public class FoodBankGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FoodBankGUI.class.getName());
-
+    
+    private InventoryManager manager;
+    
+    public FoodBankGUI() {
+        this(InventoryManager.getInstance());
+    }
+    
     /**
      * Creates new form FoodBankGUI
+     * @param manager
      */
-    public FoodBankGUI() {
+    public FoodBankGUI(InventoryManager manager) {
         initComponents();
-        getRootPane().setDefaultButton(addBtn);
+        this.manager = manager;
+        
+        addBtn.addActionListener(this::addBtnActionPerformed);
+        displayBtn.addActionListener(this::displayBtnActionPerformed);
+        deleteBtn.addActionListener(this::deleteBtnActionPerformed);
+        lowStockBtn.addActionListener(this::lowStockBtnActionPerformed);
+        clearBtn.addActionListener(this::clearBtnActionPerformed);
+        removeExpiredBtn.addActionListener(this::removeExpiredBtnActionPerformed);
+        searchField.addActionListener(evt -> searchBtn.doClick());
+        categoryCombo.addActionListener(evt -> updateStorageOptions());
+        updateStorageOptions();
+        
+        getRootPane().setDefaultButton(addBtn); 
+        setLocationRelativeTo(null);
+    }
+    
+    private void updateStorageOptions() {
+        Category category = Category.fromLabel((String) categoryCombo.getSelectedItem());
+        if (category != null) {
+            storageCombo.setModel(new DefaultComboBoxModel<>(category.getAllowedStorageTypes()));
+        }
+    }
+    
+    private void showError(String message) {
+        JOptionPane.showMessageDialog(this, message, "Food Bank",JOptionPane.ERROR_MESSAGE);
+    }
+    
+    private void showInfo(String message) {
+        JOptionPane.showMessageDialog(this, message, "Food Bank", JOptionPane.INFORMATION_MESSAGE);
+    }
+    
+    private void clearFields() {
+        idField.setText("");
+        nameField.setText("");
+        quantityField.setText("");
+        expiryField.setText("");
+        categoryCombo.setSelectedIndex(0);
+        storageCombo.setSelectedIndex(0);
     }
 
     /**
@@ -55,6 +107,7 @@ public class FoodBankGUI extends javax.swing.JFrame {
         deleteBtn = new javax.swing.JButton();
         lowStockBtn = new javax.swing.JButton();
         clearBtn = new javax.swing.JButton();
+        removeExpiredBtn = new javax.swing.JButton();
         backBtn = new javax.swing.JButton();
         rightPanel = new javax.swing.JPanel();
         searchPanel = new javax.swing.JPanel();
@@ -126,7 +179,7 @@ public class FoodBankGUI extends javax.swing.JFrame {
 
         buttonPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 30, 0));
         buttonPanel.setOpaque(false);
-        buttonPanel.setLayout(new java.awt.GridLayout(3, 2, 8, 8));
+        buttonPanel.setLayout(new java.awt.GridLayout(4, 2, 8, 8));
 
         addBtn.setBackground(new java.awt.Color(21, 101, 192));
         addBtn.setForeground(new java.awt.Color(255, 255, 255));
@@ -135,6 +188,11 @@ public class FoodBankGUI extends javax.swing.JFrame {
         addBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         addBtn.setFocusPainted(false);
         addBtn.setFocusable(false);
+        addBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                addBtnActionPerformed(evt);
+            }
+        });
         buttonPanel.add(addBtn);
 
         displayBtn.setBackground(new java.awt.Color(255, 255, 255));
@@ -144,6 +202,11 @@ public class FoodBankGUI extends javax.swing.JFrame {
         displayBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         displayBtn.setFocusPainted(false);
         displayBtn.setFocusable(false);
+        displayBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                displayBtnActionPerformed(evt);
+            }
+        });
         buttonPanel.add(displayBtn);
 
         deleteBtn.setBackground(new java.awt.Color(255, 255, 255));
@@ -153,6 +216,11 @@ public class FoodBankGUI extends javax.swing.JFrame {
         deleteBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         deleteBtn.setFocusPainted(false);
         deleteBtn.setFocusable(false);
+        deleteBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                deleteBtnActionPerformed(evt);
+            }
+        });
         buttonPanel.add(deleteBtn);
 
         lowStockBtn.setBackground(new java.awt.Color(230, 81, 0));
@@ -161,6 +229,11 @@ public class FoodBankGUI extends javax.swing.JFrame {
         lowStockBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lowStockBtn.setFocusPainted(false);
         lowStockBtn.setFocusable(false);
+        lowStockBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                lowStockBtnActionPerformed(evt);
+            }
+        });
         buttonPanel.add(lowStockBtn);
 
         clearBtn.setBackground(new java.awt.Color(255, 255, 255));
@@ -170,7 +243,22 @@ public class FoodBankGUI extends javax.swing.JFrame {
         clearBtn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         clearBtn.setFocusPainted(false);
         clearBtn.setFocusable(false);
+        clearBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                clearBtnActionPerformed(evt);
+            }
+        });
         buttonPanel.add(clearBtn);
+
+        removeExpiredBtn.setBackground(new java.awt.Color(255, 255, 255));
+        removeExpiredBtn.setForeground(new java.awt.Color(21, 101, 192));
+        removeExpiredBtn.setText("Remove Expired");
+        removeExpiredBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                removeExpiredBtnActionPerformed(evt);
+            }
+        });
+        buttonPanel.add(removeExpiredBtn);
 
         backBtn.setBackground(new java.awt.Color(85, 85, 85));
         backBtn.setForeground(new java.awt.Color(255, 255, 255));
@@ -256,8 +344,124 @@ public class FoodBankGUI extends javax.swing.JFrame {
 
     private void searchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBtnActionPerformed
         // TODO add your handling code here:
-        searchBtn.doClick();
+        String text = searchField.getText();
+        if (text.isEmpty()) {
+            showError("Please type a product name to search for.");
+            return;
+        }
+        
+        StockItem found = manager.searchStock(text);
+        if (found == null) {
+            outputArea.setText("No item found for \"" + text + "\".");
+        } else {
+            outputArea.setText("Search result:\n\n" + found.displayDetails());
+        }
     }//GEN-LAST:event_searchBtnActionPerformed
+
+    private void displayBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_displayBtnActionPerformed
+        // TODO add your handling code here:
+        outputArea.setText(manager.displayAllStock());
+        outputArea.setCaretPosition(0);
+    }//GEN-LAST:event_displayBtnActionPerformed
+
+    private void deleteBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBtnActionPerformed
+        // TODO add your handling code here:
+        
+        String id = idField.getText();
+        
+        if (id.isEmpty()) {
+            id = JOptionPane.showInputDialog(this, "Enter the Stock ID to delete:", "Delete stock",
+                    JOptionPane.QUESTION_MESSAGE);
+            if (id == null || id.isEmpty()) {
+                return;
+            }
+            id = id.trim();
+        }
+        
+        int answer = JOptionPane.showConfirmDialog(this, "Delete stock item " + id + "?",
+                "Delete stock", JOptionPane.YES_NO_OPTION);
+        if (answer != JOptionPane.YES_OPTION) {
+            return;
+        }
+        
+        try {
+            manager.deleteStock(id);
+            manager.saveToFile();
+            showInfo("Stock item " + id + " was deleted.");
+        } catch (StockNotFoundException e){
+            showError(e.getMessage());
+        }
+    }//GEN-LAST:event_deleteBtnActionPerformed
+
+    private void addBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addBtnActionPerformed
+        // TODO add your handling code here:
+        try{
+            int quantity = StockItem.parseQuantity(quantityField.getText());
+            
+            StockItem item = new StockItem(
+            idField.getText(),
+            nameField.getText(),
+            (String) categoryCombo.getSelectedItem(),
+            expiryField.getText(),
+            (String) storageCombo.getSelectedItem(),
+            quantity);
+            
+            manager.addStock(item);
+            manager.saveToFile();
+            
+            showInfo(item.getName() + " was added to stock.");
+            clearFields();
+            outputArea.setText(manager.displayAllStock());
+        } catch (FoodBankException e) {
+            showError(e.getMessage());
+        }
+    }//GEN-LAST:event_addBtnActionPerformed
+
+    private void clearBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearBtnActionPerformed
+        // TODO add your handling code here:
+        clearFields();
+    }//GEN-LAST:event_clearBtnActionPerformed
+
+    private void lowStockBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_lowStockBtnActionPerformed
+        // TODO add your handling code here:
+        ArrayList<StockItem> lowItems = manager.getLowStockItems();
+        
+        if (lowItems.isEmpty()) {
+            outputArea.setText("All stock levels are OK (no item below " + manager.getLowStockThreshold() + ")." );
+            return;
+        }
+        
+        StringBuilder sb = new StringBuilder("Low stock (below " + manager.getLowStockThreshold() + "):\n\n");
+        Iterator<StockItem> it = lowItems.iterator();
+        while(it.hasNext()) {
+            sb.append(it.next().displayDetails()).append("\n");
+        }
+    }//GEN-LAST:event_lowStockBtnActionPerformed
+
+    private void removeExpiredBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_removeExpiredBtnActionPerformed
+        // TODO add your handling code here:
+        
+        int answer = JOptionPane.showConfirmDialog(this, 
+                "Remove every item whose expiry date has passed?",
+                "Remove expired stock", JOptionPane.YES_NO_OPTION);
+        if (answer != JOptionPane.YES_OPTION) {
+            showInfo("No expired item were found");
+            return;
+        }
+        
+        ArrayList<StockItem> removed = manager.removeExpiredStock();
+        if (removed.isEmpty()) {
+            showInfo("No expired items were found.");
+            return;
+        }
+        manager.saveToFile();
+        
+        StringBuilder sb = new StringBuilder("Removed " + removed.size() + " expired item(s):\n\n");
+        Iterator<StockItem> it = removed.iterator();
+        while(it.hasNext()){
+            sb.append(it.next().displayDetails()).append("\n");
+        }
+    }//GEN-LAST:event_removeExpiredBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -309,6 +513,7 @@ public class FoodBankGUI extends javax.swing.JFrame {
     private javax.swing.JTextField nameField;
     private javax.swing.JTextArea outputArea;
     private javax.swing.JTextField quantityField;
+    private javax.swing.JButton removeExpiredBtn;
     private javax.swing.JPanel rightPanel;
     private javax.swing.JButton searchBtn;
     private javax.swing.JTextField searchField;

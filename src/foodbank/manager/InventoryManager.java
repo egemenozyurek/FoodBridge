@@ -44,7 +44,7 @@ public class InventoryManager implements FileStorable{
         }
     }
     
-    private static InventoryManager getInstance(){
+    public static InventoryManager getInstance(){
         if (instance == null) {
             instance = new InventoryManager();
         }
