@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package foodbank;
 
 import foodbank.exceptions.FoodBankException;
@@ -19,24 +15,24 @@ import javax.swing.JOptionPane;
  * @author egeme
  */
 public class FoodBankGUI extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FoodBankGUI.class.getName());
-    
+
     private InventoryManager manager;
-    
+
     public FoodBankGUI() {
         this(InventoryManager.getInstance());
     }
-    
+
     /**
      * Creates new form FoodBankGUI
+     *
      * @param manager
      */
     public FoodBankGUI(InventoryManager manager) {
         initComponents();
         this.manager = manager;
-        
-        addBtn.addActionListener(this::addBtnActionPerformed);
+
         displayBtn.addActionListener(this::displayBtnActionPerformed);
         deleteBtn.addActionListener(this::deleteBtnActionPerformed);
         lowStockBtn.addActionListener(this::lowStockBtnActionPerformed);
@@ -45,26 +41,26 @@ public class FoodBankGUI extends javax.swing.JFrame {
         searchField.addActionListener(evt -> searchBtn.doClick());
         categoryCombo.addActionListener(evt -> updateStorageOptions());
         updateStorageOptions();
-        
-        getRootPane().setDefaultButton(addBtn); 
+
+        getRootPane().setDefaultButton(addBtn);
         setLocationRelativeTo(null);
     }
-    
+
     private void updateStorageOptions() {
         Category category = Category.fromLabel((String) categoryCombo.getSelectedItem());
         if (category != null) {
             storageCombo.setModel(new DefaultComboBoxModel<>(category.getAllowedStorageTypes()));
         }
     }
-    
+
     private void showError(String message) {
-        JOptionPane.showMessageDialog(this, message, "Food Bank",JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this, message, "Food Bank", JOptionPane.ERROR_MESSAGE);
     }
-    
+
     private void showInfo(String message) {
         JOptionPane.showMessageDialog(this, message, "Food Bank", JOptionPane.INFORMATION_MESSAGE);
     }
-    
+
     private void clearFields() {
         idField.setText("");
         nameField.setText("");
@@ -329,16 +325,16 @@ public class FoodBankGUI extends javax.swing.JFrame {
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
         // TODO add your handling code here:
         boolean formHasText = !idField.getText().isEmpty() || !nameField.getText().isEmpty()
-            || !quantityField.getText().isEmpty() || !expiryField.getText().isEmpty();
-        
+                || !quantityField.getText().isEmpty() || !expiryField.getText().isEmpty();
+
         if (formHasText) {
-        int answer = JOptionPane.showConfirmDialog(this,
-                "The form has unsaved input. Go back to the menu?",
-                "Leave Food Bank", javax.swing.JOptionPane.YES_NO_OPTION);
-        if (answer != JOptionPane.YES_OPTION) {
-            return;   // stay on this screen
+            int answer = JOptionPane.showConfirmDialog(this,
+                    "The form has unsaved input. Go back to the menu?",
+                    "Leave Food Bank", javax.swing.JOptionPane.YES_NO_OPTION);
+            if (answer != JOptionPane.YES_OPTION) {
+                return;   // stay on this screen
+            }
         }
-    }
         dispose();
     }//GEN-LAST:event_backBtnActionPerformed
 
@@ -349,7 +345,7 @@ public class FoodBankGUI extends javax.swing.JFrame {
             showError("Please type a product name to search for.");
             return;
         }
-        
+
         StockItem found = manager.searchStock(text);
         if (found == null) {
             outputArea.setText("No item found for \"" + text + "\".");
@@ -366,9 +362,9 @@ public class FoodBankGUI extends javax.swing.JFrame {
 
     private void deleteBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBtnActionPerformed
         // TODO add your handling code here:
-        
+
         String id = idField.getText();
-        
+
         if (id.isEmpty()) {
             id = JOptionPane.showInputDialog(this, "Enter the Stock ID to delete:", "Delete stock",
                     JOptionPane.QUESTION_MESSAGE);
@@ -377,38 +373,38 @@ public class FoodBankGUI extends javax.swing.JFrame {
             }
             id = id.trim();
         }
-        
+
         int answer = JOptionPane.showConfirmDialog(this, "Delete stock item " + id + "?",
                 "Delete stock", JOptionPane.YES_NO_OPTION);
         if (answer != JOptionPane.YES_OPTION) {
             return;
         }
-        
+
         try {
             manager.deleteStock(id);
             manager.saveToFile();
             showInfo("Stock item " + id + " was deleted.");
-        } catch (StockNotFoundException e){
+        } catch (StockNotFoundException e) {
             showError(e.getMessage());
         }
     }//GEN-LAST:event_deleteBtnActionPerformed
 
     private void addBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addBtnActionPerformed
         // TODO add your handling code here:
-        try{
+        try {
             int quantity = StockItem.parseQuantity(quantityField.getText());
-            
+
             StockItem item = new StockItem(
-            idField.getText(),
-            nameField.getText(),
-            (String) categoryCombo.getSelectedItem(),
-            expiryField.getText(),
-            (String) storageCombo.getSelectedItem(),
-            quantity);
-            
+                    idField.getText(),
+                    nameField.getText(),
+                    (String) categoryCombo.getSelectedItem(),
+                    expiryField.getText(),
+                    (String) storageCombo.getSelectedItem(),
+                    quantity);
+
             manager.addStock(item);
             manager.saveToFile();
-            
+
             showInfo(item.getName() + " was added to stock.");
             clearFields();
             outputArea.setText(manager.displayAllStock());
@@ -425,40 +421,42 @@ public class FoodBankGUI extends javax.swing.JFrame {
     private void lowStockBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_lowStockBtnActionPerformed
         // TODO add your handling code here:
         ArrayList<StockItem> lowItems = manager.getLowStockItems();
-        
+
         if (lowItems.isEmpty()) {
-            outputArea.setText("All stock levels are OK (no item below " + manager.getLowStockThreshold() + ")." );
+            outputArea.setText("All stock levels are OK (no item below " + manager.getLowStockThreshold() + ").");
             return;
         }
-        
+
         StringBuilder sb = new StringBuilder("Low stock (below " + manager.getLowStockThreshold() + "):\n\n");
-        Iterator<StockItem> it = lowItems.iterator();
-        while(it.hasNext()) {
-            sb.append(it.next().displayDetails()).append("\n");
+
+        for (StockItem item : lowItems) {
+            sb.append(item.displayDetails()).append("\n");
         }
+        outputArea.setText(sb.toString());
+        outputArea.setCaretPosition(0);
     }//GEN-LAST:event_lowStockBtnActionPerformed
 
     private void removeExpiredBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_removeExpiredBtnActionPerformed
         // TODO add your handling code here:
-        
-        int answer = JOptionPane.showConfirmDialog(this, 
+
+        int answer = JOptionPane.showConfirmDialog(this,
                 "Remove every item whose expiry date has passed?",
                 "Remove expired stock", JOptionPane.YES_NO_OPTION);
         if (answer != JOptionPane.YES_OPTION) {
             showInfo("No expired item were found");
             return;
         }
-        
+
         ArrayList<StockItem> removed = manager.removeExpiredStock();
         if (removed.isEmpty()) {
             showInfo("No expired items were found.");
             return;
         }
         manager.saveToFile();
-        
+
         StringBuilder sb = new StringBuilder("Removed " + removed.size() + " expired item(s):\n\n");
         Iterator<StockItem> it = removed.iterator();
-        while(it.hasNext()){
+        while (it.hasNext()) {
             sb.append(it.next().displayDetails()).append("\n");
         }
     }//GEN-LAST:event_removeExpiredBtnActionPerformed
