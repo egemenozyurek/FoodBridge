@@ -1,0 +1,4 @@
+Individual|I1|Roman|Dublin|0123456789|Vegetarian|30|true
+Individual|V1|Egemen|||Vegetarian|30|true
+Individual|N1|Scott|Dublin||Vegetarian|30|true
+Individual|N2|Emer|||None|25|true

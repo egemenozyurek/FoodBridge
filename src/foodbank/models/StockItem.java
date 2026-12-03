@@ -103,6 +103,10 @@ public class StockItem implements Serializable {
         return LocalDate.parse(expiryDate).isBefore(LocalDate.now());
     }
     
+    public void reduceQuantity(int amount){
+        quantity -= amount;
+    }
+    
     public String displayDetails(){
         return String.format("%-5s %-15s %-10s %4d  %s  %s",
                 stockId, name, category, quantity, expiryDate, storageType);

@@ -4,18 +4,24 @@
  */
 package foodDistribution;
 
+import foodbank.models.StockItem;
+import java.util.ArrayList;
+
 /**
  *
  * @author romas
  */
-public class FoodParcel{
+public class FoodParcel {
+
     private String parcelId;
     private Beneficiary beneficiary;
     private int numberOfItems;
     private String deliveryDate;
     private boolean isDelivered;
 
-    public FoodParcel(String parcelId, Beneficiary beneficiary, String deliveryDate){
+    private ArrayList<StockItem> items = new ArrayList<>();
+
+    public FoodParcel(String parcelId, Beneficiary beneficiary, String deliveryDate) {
         this.parcelId = parcelId;
         this.beneficiary = beneficiary;
         this.deliveryDate = deliveryDate;
@@ -23,33 +29,52 @@ public class FoodParcel{
         this.isDelivered = false;
     }
 
-    public String getParcelId(){
+    public String getParcelId() {
         return parcelId;
     }
-    public Beneficiary getBeneficiary(){
+
+    public Beneficiary getBeneficiary() {
         return beneficiary;
     }
-    public int getNumberOfItems(){
+
+    public int getNumberOfItems() {
         return numberOfItems;
     }
-    public void setDeliveryDate(String deliveryDate){
+
+    public void setDeliveryDate(String deliveryDate) {
         this.deliveryDate = deliveryDate;
     }
-    public String getDeliveryDate(){
+
+    public String getDeliveryDate() {
         return deliveryDate;
     }
-    public void markDelivered(){
+
+    public void markDelivered() {
         this.isDelivered = true;
     }
-    public boolean isDelivered(){
+
+    public boolean isDelivered() {
         return isDelivered;
     }
 
-    public String displayDetails(){
-        return "Parcel " + parcelId
+    public ArrayList<StockItem> getItems() {
+        return items;
+    }
+
+    public void setItems(ArrayList<StockItem> items) {
+        this.items = items;
+    }
+
+    public String displayDetails() {
+        String text = "Parcel " + parcelId
                 + " | For: " + beneficiary.getName() + " (" + beneficiary.getBeneficiaryId() + ")"
                 + " | Items: " + numberOfItems
                 + " | Delivery: " + deliveryDate
                 + " | Delivered: " + (isDelivered ? "yes" : "no");//tooked from W3Schools
+        for (StockItem item : items) {
+            text += "\n   " + item.getQuantity() + " x " + item.getName()
+                    + " (exp " + item.getExpiryDate() + ")";
+        }
+        return text;//tooked from W3Schools
     }
 }

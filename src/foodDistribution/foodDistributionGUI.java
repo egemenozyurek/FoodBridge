@@ -4,6 +4,10 @@
  */
 package foodDistribution;
 
+import foodbank.exceptions.FoodBankException;
+import foodbank.manager.InventoryManager;
+import foodbank.models.Diet;
+import foodbank.models.StockItem;
 import foodbridge.MainMenuGUI;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
@@ -25,6 +29,11 @@ public class foodDistributionGUI extends javax.swing.JFrame{
     public foodDistributionGUI(DistributionManager manager){
         this.manager = manager;
         initComponents();
+        
+        dietMenu.removeAllItems();
+        for (Diet d : Diet.values()){
+            dietMenu.addItem(d.getLabel());
+        }
     }
 
     /**
@@ -419,20 +428,40 @@ public class foodDistributionGUI extends javax.swing.JFrame{
     private void createPrclBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createPrclBtnActionPerformed
         // TODO add your handling code here:
         String id = idText.getText().trim();
-        if (id.isEmpty()){
+        if (id.isEmpty()) {
             outputArea.setText("Enter the Beneficiary ID to create a parcel for.");
             return;
         }
-        String date = JOptionPane.showInputDialog(this, "Delivery date (e.g. 2026-12-01):");
+        
+        Beneficiary b = manager.findById(id);
+        if (b == null) {
+            outputArea.setText("No beneficiary with ID " + id + ".");
+        }
+        
+        String date = JOptionPane.showInputDialog(this, "Delivery date (e.g. 2026-12-01");
         if (date == null || date.trim().isEmpty()){
             return;
         }
-        FoodParcel p = manager.createParcel(id, date.trim());
-        if (p == null) {
-            outputArea.setText("No beneficiary with ID " + id + ".");
-        } else {
-            outputArea.setText("Parcel created:\n" + p.displayDetails());
+        
+        ArrayList<StockItem> items;
+        try {
+            items = InventoryManager.getInstance()
+                    .takeForParcel(b.calculateParcelSize(), b.getDietaryNeeds());
+        } catch (FoodBankException e){
+            outputArea.setText("Parcel not created: " + e.getMessage());
+            return;
         }
+        InventoryManager.getInstance().saveToFile();
+        
+        FoodParcel p = manager.createParcel(id, date.trim());
+        p.setItems(items);
+        
+        int given = 0;
+        for(StockItem item : items) {
+            given += item.getQuantity();
+        }
+        outputArea.setText("Parcel created:\n" + p.displayDetails()
+         + "\n\n" + given + " of " + p.getNumberOfItems() + " units taken from the Food Bank.");
     }//GEN-LAST:event_createPrclBtnActionPerformed
 
     private void filterBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_filterBtnActionPerformed

@@ -6,8 +6,11 @@ package foodbank.manager;
 
 import foodbank.exceptions.DuplicateStockIdException;
 import foodbank.exceptions.FoodBankException;
+import foodbank.exceptions.InsufficientStockException;
 import foodbank.exceptions.NoStorageSpaceException;
 import foodbank.exceptions.StockNotFoundException;
+import foodbank.models.Category;
+import foodbank.models.Diet;
 import foodbank.models.StockItem;
 import foodbank.models.StorageUnit;
 import foodbank.models.StorageUnitFactory;
@@ -20,6 +23,7 @@ import java.io.FileOutputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Iterator;
 
 /**
@@ -178,6 +182,53 @@ public class InventoryManager implements FileStorable{
 
     public int getLowStockThreshold() {
         return lowStockThreshold;
+    }
+    
+    public ArrayList<StockItem> takeForParcel(int units, String diet) throws FoodBankException{
+        ArrayList<StockItem> candidates = new ArrayList<>();
+        for(StorageUnit unit : storageUnits) {
+            for (StockItem item : unit.getStockItems()) {
+                if (!item.isExpired() && dietAllows(diet,item.getCategory())) {
+                    candidates.add(item);
+                }
+            }
+        }
+        
+        candidates.sort(Comparator.comparing(StockItem::getExpiryDate));
+        
+        ArrayList<StockItem> parcel = new ArrayList<>();
+        int needed = units;
+        for(StockItem item : candidates) {
+            if (needed == 0) {
+                break;
+            }
+            int take = Math.min(item.getQuantity(), needed);
+            parcel.add(new StockItem(item.getStockId(), item.getName(), item.getCategory(),
+                item.getExpiryDate(), item.getStorageType(), take));
+            item.reduceQuantity(take);
+            needed -= take;
+        }
+        
+        for(StorageUnit unit : storageUnits) {
+            Iterator<StockItem> it = unit.getStockItems().iterator();
+            while(it.hasNext()) {
+                if (it.next().getQuantity() == 0) {
+                    it.remove();
+                }
+            }
+        }
+        
+        if (parcel.isEmpty()) {
+            throw new InsufficientStockException("No suitable stock for a " + diet + " parcel.");
+        }
+        
+        return parcel;
+    }
+    
+    private boolean dietAllows(String diet, String category) {
+        Diet d = Diet.fromLabel(diet);
+        Category c = Category.fromLabel(category);
+        return d == null || c == null || d.allows(c);
     }
     
     public ArrayList<StockItem> getLowStockItems() {
